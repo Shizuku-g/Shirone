@@ -89,7 +89,7 @@ export function buildMetingResourceUrl(
 /** 从 TrackDescriptor.id 解析 Meting 平台原始歌曲 ID。 */
 export function parseMetingTrackSongId(
 	trackId: string,
-	server = DEFAULT_METING_SERVER,
+	server: string = DEFAULT_METING_SERVER,
 ): string | null {
 	const prefix = `meting-${server}-`;
 	if (trackId.startsWith(prefix)) {
@@ -186,7 +186,7 @@ export function findMetingSongIdInPlaylist(
 	playlist: readonly TrackDescriptor[],
 	title: string,
 	artist?: string,
-	server = DEFAULT_METING_SERVER,
+	server: string = DEFAULT_METING_SERVER,
 ): string | null {
 	const normalizedTitle = normalizeMusicMetadata(title);
 	const normalizedArtist = artist?.trim()
