@@ -209,6 +209,19 @@ test("pre-bundles the theme's own dependencies inside its repository", () => {
 	assert.deepEqual(prebundleCandidates(paths, SPECIFIERS), SPECIFIERS);
 });
 
+test("leaves the pre-bundle hint out of anything but the dev server", () => {
+	// A build also starts a Vite server (to load the content config), and it
+	// would pre-bundle the whole list for a browser that never connects.
+	const paths = resolvePaths(
+		{},
+		rootUrl(themeRoot),
+		url(join(themeRoot, "src", "integration", "index.ts")),
+	);
+	assert.deepEqual(prebundleCandidates(paths, SPECIFIERS, "dev"), SPECIFIERS);
+	assert.deepEqual(prebundleCandidates(paths, SPECIFIERS, "build"), []);
+	assert.deepEqual(prebundleCandidates(paths, SPECIFIERS, "preview"), []);
+});
+
 test("skips the pre-bundle hint for an installed package", () => {
 	const paths = resolvePaths(
 		{},
@@ -228,4 +241,46 @@ test("skips the pre-bundle hint for a linked install too", () => {
 		url(join(themeRoot, "src", "integration", "index.ts")),
 	);
 	assert.deepEqual(prebundleCandidates(paths, SPECIFIERS), []);
+});
+
+// ── The exclusion that keeps the overlay out of the dep pre-bundle ──────────
+import { prebundleExclude } from "../src/integration/index.ts";
+import { THEME_ALIASES } from "../src/integration/aliases.ts";
+
+test("excludes the theme aliases from the package-mode pre-bundle", () => {
+	// Vite's dep scanner resolves aliases without running plugins, so a
+	// pre-bundled `@/config/siteConfig` skips `shirones:overlay` and every
+	// hydration reads the package defaults (`lang: "en"`) instead of the
+	// user's config. `@` is the broadest prefix and covers `@/…`.
+	const paths = resolvePaths(
+		{},
+		rootUrl(siteRoot),
+		url(join(installedRoot, "index.js")),
+	);
+	assert.deepEqual(prebundleExclude(paths), [
+		"@components",
+		"@utils",
+		"@layouts",
+		"@i18n",
+		"@constants",
+		"@assets",
+		"@",
+	]);
+});
+
+test("leaves the theme repository's own aliases pre-bundlable", () => {
+	const paths = resolvePaths(
+		{},
+		rootUrl(themeRoot),
+		url(join(themeRoot, "src", "integration", "index.ts")),
+	);
+	assert.deepEqual(prebundleExclude(paths), []);
+});
+
+test("alias sub-directories carry no trailing slash", () => {
+	// The alias table appends its own separator; `src/components//` builds, but
+	// misses Astro's compile-metadata cache and fails the CSS virtual module.
+	for (const [prefix, sub] of THEME_ALIASES) {
+		assert.ok(!sub.endsWith("/"), prefix);
+	}
 });

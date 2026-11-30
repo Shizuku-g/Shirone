@@ -25,6 +25,16 @@ export const id: Translation = {
 		"Catatan singkat — kehidupan, karya, dan kebahagiaan kecil.",
 	[Key.momentsCount]: "momen",
 	[Key.momentsCounts]: "momen",
+	[Key.momentPasswordTitle]: "Momen terlindungi",
+	[Key.momentPasswordDescription]:
+		"Momen ini dienkripsi. Masukkan kata sandi untuk membuka kontennya.",
+	[Key.momentPasswordLabel]: "Kata sandi",
+	[Key.momentPasswordShow]: "Tampilkan kata sandi",
+	[Key.momentPasswordHide]: "Sembunyikan kata sandi",
+	[Key.momentPasswordRequired]: "Masukkan kata sandi",
+	[Key.momentPasswordInvalid]: "Kata sandi salah",
+	[Key.momentPasswordUnlock]: "Buka momen",
+	[Key.momentPasswordUnlocking]: "Mendekripsi…",
 	[Key.pinned]: "Disematkan",
 	[Key.loadMore]: "Muat lainnya",
 
@@ -176,6 +186,9 @@ export const id: Translation = {
 	[Key.codeBlockCollapse]: "Ciutkan blok kode",
 	[Key.codeTreeExpand]: "Perluas pohon kode",
 	[Key.codeTreeCollapse]: "Tutup tampilan diperluas",
+	[Key.codeTreeFileNav]: "Navigasi file",
+	[Key.codeTreeContent]: "Konten kode",
+	[Key.codeTreeDefaultTitle]: "Proyek",
 	[Key.announcement]: "Pengumuman",
 	[Key.announcementClose]: "Tutup pengumuman",
 
@@ -216,6 +229,8 @@ export const id: Translation = {
 	[Key.calendarPrevMonth]: "Bulan sebelumnya",
 	[Key.calendarNextMonth]: "Bulan berikutnya",
 
+	[Key.markdownTableExpand]: "Perbesar tabel",
+	[Key.markdownTablePreview]: "Pratinjau tabel",
 	[Key.mermaidControls]: "Kontrol diagram",
 	[Key.mermaidZoomIn]: "Perbesar",
 	[Key.mermaidZoomOut]: "Perkecil",
@@ -288,6 +303,7 @@ export const id: Translation = {
 	[Key.paginationNext]: "Halaman berikutnya",
 	[Key.paginationPage]: "Halaman {page}",
 	[Key.paginationJump]: "Lompat ke halaman",
+	[Key.paginationLabel]: "Navigasi halaman",
 	[Key.tagsViewAll]: "Lihat semua tag",
 
 	[Key.author]: "Penulis",

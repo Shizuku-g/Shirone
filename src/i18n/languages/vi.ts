@@ -25,6 +25,16 @@ export const vi: Translation = {
 		"Ghi chú ngắn — cuộc sống, công việc và những niềm vui nhỏ.",
 	[Key.momentsCount]: "khoảnh khắc",
 	[Key.momentsCounts]: "khoảnh khắc",
+	[Key.momentPasswordTitle]: "Khoảnh khắc được bảo vệ",
+	[Key.momentPasswordDescription]:
+		"Khoảnh khắc này đã được mã hóa. Nhập mật khẩu để mở khóa nội dung.",
+	[Key.momentPasswordLabel]: "Mật khẩu",
+	[Key.momentPasswordShow]: "Hiện mật khẩu",
+	[Key.momentPasswordHide]: "Ẩn mật khẩu",
+	[Key.momentPasswordRequired]: "Hãy nhập mật khẩu",
+	[Key.momentPasswordInvalid]: "Mật khẩu không đúng",
+	[Key.momentPasswordUnlock]: "Mở khóa khoảnh khắc",
+	[Key.momentPasswordUnlocking]: "Đang giải mã…",
 	[Key.pinned]: "Ghim",
 	[Key.loadMore]: "Tải thêm",
 
@@ -175,6 +185,9 @@ export const vi: Translation = {
 	[Key.codeBlockCollapse]: "Thu gọn khối mã",
 	[Key.codeTreeExpand]: "Mở rộng cây mã",
 	[Key.codeTreeCollapse]: "Đóng chế độ mở rộng",
+	[Key.codeTreeFileNav]: "Điều hướng tệp",
+	[Key.codeTreeContent]: "Nội dung mã",
+	[Key.codeTreeDefaultTitle]: "Dự án",
 	[Key.announcement]: "Thông báo",
 	[Key.announcementClose]: "Đóng thông báo",
 
@@ -214,6 +227,8 @@ export const vi: Translation = {
 	[Key.calendarPrevMonth]: "Tháng trước",
 	[Key.calendarNextMonth]: "Tháng sau",
 
+	[Key.markdownTableExpand]: "Mở rộng bảng",
+	[Key.markdownTablePreview]: "Xem trước bảng",
 	[Key.mermaidControls]: "Điều khiển sơ đồ",
 	[Key.mermaidZoomIn]: "Phóng to",
 	[Key.mermaidZoomOut]: "Thu nhỏ",
@@ -286,6 +301,7 @@ export const vi: Translation = {
 	[Key.paginationNext]: "Trang sau",
 	[Key.paginationPage]: "Trang {page}",
 	[Key.paginationJump]: "Đi tới trang",
+	[Key.paginationLabel]: "Phân trang",
 	[Key.tagsViewAll]: "Xem tất cả thẻ",
 
 	[Key.author]: "Tác giả",

@@ -77,8 +77,8 @@ svelte({
 
 **解法**：
 - 静态 SSR 场景：一律用 `<Icon icon="prefix:name" />`（`atoms/display/Icon.svelte`，别名 `@iconify/svelte`），**禁止**直接导入 `@iconify/svelte/dist/Icon.svelte` 这类在线组件；
-- 需要水合的 Svelte 场景：同一个 `Icon.svelte` 照样可用，它经 `OfflineIcon` 消费 `src/generated/local-icon-collections.ts`，禁止业务组件直接导入在线 Iconify 组件；
-- 新增或改名图标后确认图标名真实存在（`src/generated/local-icon-collections.ts` 会自动重算），无效图标名必须修正，不能依赖网络回退；
+- 需要水合的 Svelte 场景：同一个 `Icon.svelte` 照样可用，它经 `OfflineIcon` 消费虚拟模块 `virtual:shirone-icons`，禁止业务组件直接导入在线 Iconify 组件；
+- 新增或改名图标后确认图标名真实存在（图标集合会自动重算）。无效图标名只会得到一条警告并渲染为空，不会让构建失败，所以必须自己修正，不能依赖网络回退；主题自身 `src/` 下的无效图标名由 `tests/local-icons.test.mjs` 拦截；
 - 组件 scoped CSS 里 `> :global(svg)` 会强制覆盖 children 图标的尺寸（如强制 24px 覆盖调用方 `text-[1.25rem]`）——尺寸规则只应作用于 `icon` prop 模式的图标容器（`.m3-icon-button__icon`），children 图标尺寸由调用方 class 控制。
 
 **防回归**：`tests/site/icons.spec.ts` 断言真实页面（首页/侧栏/文章页）SSR 输出 svg 可见，并检查初始页面不请求 Iconify API；静态场景改回 `icon` prop 或交互场景绕过离线包装都会变红。
@@ -118,6 +118,16 @@ svelte({
 - 单类规则（`&__xx`）照常写；
 - 需要后代/子级选择器时，把宿主类放到模板内的真实元素上（如内层 `<div class="anime-section">`），或用 `:global(.宿主类)` 声明跨边界（容器查询宿主即用此法：`:global(.anime-section){container-type:inline-size}`）；
 - 跨组件边界覆盖子组件内部类，统一 `:global(.子类)`，规则集中在布局拥有方（见 AnimeSection 的 list 模式）。
+
+---
+
+### 1.9 npm 包模式下 dev 的依赖预打包绕过 overlay
+
+**现象**：包模式项目 `astro dev` 的水合文案回落英文（`Search`、`1 friend`），同一页的 SSR 与 `astro build` 却是中文。
+
+**根因**：`@components/…`、`@/config/…` 在包模式解析到 `node_modules`，Vite 依赖扫描器把它们当第三方依赖预打包；预打包不走插件管道，`shirones:overlay` 从未生效，island 读到包内默认配置。`astro build` 不预打包，所以只有 dev 不一致。
+
+**解法**：包模式下把 `ALIAS_NAMESPACES`（由 `src/integration/aliases.ts#THEME_ALIASES` 派生）写进 `optimizeDeps.exclude`；源码模式不需要。回归见 `tests/paths.test.mjs` 的 `prebundleExclude`。
 
 ---
 
@@ -184,7 +194,7 @@ svelte({
 - 原子不得 import 任何组件，只消费 token；
 - 分子禁止 import 有机体；有机体间禁止平铺互相引用；
 - 跨目录引用一律 `@components/<层>/<文件>`，禁止 `../../` 相对链；
-- 数据获取（pagefind、`getSortedPosts`）、持久化（localStorage）属于有机体；原子/分子不做。
+- 数据获取（pagefind、`getListedPosts`）、持久化（localStorage）属于有机体；原子/分子不做。
 
 详见 `docs/atomic-structure.md`。
 

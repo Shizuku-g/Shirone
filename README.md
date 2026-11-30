@@ -61,7 +61,7 @@ The theme is designed for long-form writing as well as personal collections such
 - Smooth Swup navigation with a persistent shell, route progress, and reduced-motion support
 - Markdown and MDX content with math, Mermaid, admonitions, enhanced code blocks, and image galleries
 - Full-text search powered by Pagefind, plus RSS and sitemap output
-- Article table of contents, related posts, sharing, encryption, and optional comments
+- Article table of contents, related posts, sharing, optional comments, and password protection for posts, moments, and albums
 - Dedicated pages for archives, categories, tags, friends, moments, anime, albums, projects, skills, devices, games, series, and timelines
 - Ten built-in interface locales
 - SSR-first output, keyboard-friendly interactions, and accessibility testing
@@ -114,7 +114,9 @@ example content and static assets; `src/components/` and `src/layouts/` still
 work for overriding theme components. Re-run `npx shirones init` anytime to
 check for drift — it reports without changing anything. Run `npx shirones
 init --update` to restore missing files, or `--force` to re-scaffold from the
-template. See the [shirones wiki](https://github.com/yCENzh/shirones/wiki),
+template. `public/` is yours to prune: files you delete there are neither
+reported nor restored, unless you ask for the template assets back with
+`npx shirones init --public`. See the [shirones wiki](https://github.com/yCENzh/shirones/wiki),
 [npm package mode](./docs/npm-package-mode.md) and the
 [shirones repository](https://github.com/yCENzh/shirones) for details.
 
@@ -167,7 +169,7 @@ draft: false
 ---
 ```
 
-Frequently used optional fields include `updated`, `pinned`, `comment`, `lang`, `encrypted`, `password`, `passwordHint`, and `hideHomeContent`. Images may be remote URLs, absolute paths from `public/`, or paths relative to the post file.
+Frequently used optional fields include `updated`, `pinned`, `hidden`, `comment`, `lang`, `encrypted`, `password`, `passwordHint`, and `hideHomeContent`. `hidden: true` keeps a post out of every listing surface (home, archive, series, feeds, search, sitemap) while the page itself is still generated and reachable by its link; see [Unlisted posts](./docs/hidden-posts.md). Images may be remote URLs, absolute paths from `public/`, or paths relative to the post file.
 
 ## Commands
 

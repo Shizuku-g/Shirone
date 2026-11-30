@@ -23,6 +23,16 @@ export const zh_CN: Translation = {
 	[Key.momentsBanner]: "随手记录的碎碎念 —— 生活、折腾与一切小确幸。",
 	[Key.momentsCount]: "条动态",
 	[Key.momentsCounts]: "条动态",
+	[Key.momentPasswordTitle]: "受保护的动态",
+	[Key.momentPasswordDescription]:
+		"该动态已被加密保护，请输入访问密码以解锁内容。",
+	[Key.momentPasswordLabel]: "访问密码",
+	[Key.momentPasswordShow]: "显示密码",
+	[Key.momentPasswordHide]: "隐藏密码",
+	[Key.momentPasswordRequired]: "请输入密码",
+	[Key.momentPasswordInvalid]: "密码错误，请重新输入",
+	[Key.momentPasswordUnlock]: "解锁动态",
+	[Key.momentPasswordUnlocking]: "正在解密…",
 	[Key.pinned]: "置顶",
 	[Key.loadMore]: "加载更多",
 
@@ -165,6 +175,9 @@ export const zh_CN: Translation = {
 	[Key.codeBlockCollapse]: "折叠代码块",
 	[Key.codeTreeExpand]: "放大代码树",
 	[Key.codeTreeCollapse]: "退出放大",
+	[Key.codeTreeFileNav]: "文件导航",
+	[Key.codeTreeContent]: "代码内容",
+	[Key.codeTreeDefaultTitle]: "项目",
 	[Key.announcement]: "公告",
 	[Key.announcementClose]: "关闭公告",
 
@@ -204,6 +217,8 @@ export const zh_CN: Translation = {
 	[Key.calendarPrevMonth]: "上一月",
 	[Key.calendarNextMonth]: "下一月",
 
+	[Key.markdownTableExpand]: "放大表格",
+	[Key.markdownTablePreview]: "表格预览",
 	[Key.mermaidControls]: "图表控件",
 	[Key.mermaidZoomIn]: "放大",
 	[Key.mermaidZoomOut]: "缩小",
@@ -275,6 +290,7 @@ export const zh_CN: Translation = {
 	[Key.paginationNext]: "下一页",
 	[Key.paginationPage]: "第 {page} 页",
 	[Key.paginationJump]: "跳转到页面",
+	[Key.paginationLabel]: "分页导航",
 	[Key.tagsViewAll]: "查看全部标签",
 
 	[Key.author]: "作者",
