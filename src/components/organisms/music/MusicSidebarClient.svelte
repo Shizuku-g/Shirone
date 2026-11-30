@@ -74,6 +74,20 @@ const modeIcons: Record<PlaybackMode, string> = {
 	shuffle: "material-symbols:shuffle-rounded",
 };
 
+const displayedTrack = $derived.by(() => {
+	const track = snapshot.currentTrack;
+	if (!track) return null;
+	const local = options.playlist.find((item) => item.id === track.id);
+	if (!local?.cover) return track;
+	return {
+		...track,
+		cover: local.cover,
+		coverSrcset: local.coverSrcset,
+		coverSizes: local.coverSizes,
+		coverWidth: local.coverWidth,
+		coverHeight: local.coverHeight,
+	};
+});
 const playing = $derived(snapshot.status === "playing");
 const loading = $derived(snapshot.status === "loading");
 const hasTracks = $derived(snapshot.playlist.length > 0);
@@ -225,13 +239,13 @@ function setVolume(event: Event): void {
 	<div class="music-player" data-music-player bind:this={playerEl}>
 		<div class="music-player__track">
 			<div class={`music-player__cover${playing ? " music-player__cover--playing" : ""}`}>
-				{#if snapshot.currentTrack?.cover}
+				{#if displayedTrack?.cover}
 					<img
-						src={snapshot.currentTrack.cover}
-						srcset={snapshot.currentTrack.coverSrcset}
-						sizes={snapshot.currentTrack.coverSizes}
-						width={snapshot.currentTrack.coverWidth}
-						height={snapshot.currentTrack.coverHeight}
+						src={displayedTrack.cover}
+						srcset={displayedTrack.coverSrcset}
+						sizes={displayedTrack.coverSizes}
+						width={displayedTrack.coverWidth}
+						height={displayedTrack.coverHeight}
 						alt=""
 						loading="lazy"
 						decoding="async"

@@ -122,6 +122,20 @@ const loading = $derived(snapshot.status === "loading");
 const hasTracks = $derived(snapshot.playlist.length > 0);
 const playbackActive = $derived(playing || loading);
 const currentTrack = $derived(snapshot.currentTrack);
+const displayedTrack = $derived.by(() => {
+	const track = currentTrack;
+	if (!track) return null;
+	const local = options.playlist.find((item) => item.id === track.id);
+	if (!local?.cover) return track;
+	return {
+		...track,
+		cover: local.cover,
+		coverSrcset: local.coverSrcset,
+		coverSizes: local.coverSizes,
+		coverWidth: local.coverWidth,
+		coverHeight: local.coverHeight,
+	};
+});
 const duration = $derived(Math.max(0, snapshot.duration));
 const displayTime = $derived(scrubTime ?? snapshot.currentTime);
 const progressPercent = $derived(
@@ -129,7 +143,8 @@ const progressPercent = $derived(
 );
 const coverAvailable = $derived(
 	Boolean(
-		currentTrack?.cover &&
+		displayedTrack?.cover &&
+			currentTrack &&
 			!brokenCovers.has(currentTrack.id) &&
 			hasTracks,
 	),
@@ -507,9 +522,9 @@ $effect(() => {
 					onpointercancel={handleFabPointerCancel}
 				>
 					<FloatingPlayerCover
-						cover={currentTrack?.cover}
-						coverSrcset={currentTrack?.coverSrcset}
-						coverSizes={currentTrack?.coverSizes}
+						cover={displayedTrack?.cover}
+						coverSrcset={displayedTrack?.coverSrcset}
+						coverSizes={displayedTrack?.coverSizes}
 						hasTrack={hasTracks}
 						coverAvailable={coverAvailable}
 						noteSize={12}
@@ -628,9 +643,9 @@ $effect(() => {
 										class={`floating-music-disc__spin${playing ? " floating-music-disc__spin--active" : ""}`}
 									>
 										<FloatingPlayerCover
-											cover={currentTrack?.cover}
-											coverSrcset={currentTrack?.coverSrcset}
-											coverSizes={currentTrack?.coverSizes}
+											cover={displayedTrack?.cover}
+											coverSrcset={displayedTrack?.coverSrcset}
+											coverSizes={displayedTrack?.coverSizes}
 											hasTrack={hasTracks}
 											coverAvailable={coverAvailable}
 											noteSize={14}
